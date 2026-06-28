@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quick Progress Widget</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#141313",
+                        "on-primary": "#2f312e",
+                        "inverse-on-surface": "#313030",
+                        "bg-absolute": "#050505",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-container": "#ebe0e0",
+                        "surface-dim": "#141313",
+                        "on-primary-fixed": "#1a1c1a",
+                        "secondary-fixed": "#ffdad6",
+                        "on-tertiary": "#352f2f",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "on-error": "#690005",
+                        "secondary": "#ffb4ab",
+                        "on-secondary": "#690005",
+                        "signal-orange": "#FF5A2F",
+                        "inverse-primary": "#5d5f5c",
+                        "surface-muted": "#1D1D1D",
+                        "signal-green": "#45DD83",
+                        "primary-fixed-dim": "#c6c7c3",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-container": "#ffece9",
+                        "on-primary-container": "#636562",
+                        "on-secondary-fixed": "#410002",
+                        "on-primary-fixed-variant": "#454745",
+                        "outline-variant": "#444844",
+                        "on-surface-variant": "#c5c7c2",
+                        "surface": "#141313",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "primary": "#ffffff",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "tertiary": "#ffffff",
+                        "primary-fixed": "#e2e3df",
+                        "on-tertiary-fixed": "#1f1a1b",
+                        "text-secondary": "#A5A5A0",
+                        "text-ghost": "#5F5F5A",
+                        "surface-tile": "#111111",
+                        "surface-bright": "#3a3938",
+                        "grid-dot": "#303030",
+                        "surface-tint": "#c6c7c3",
+                        "surface-container-highest": "#353534",
+                        "secondary-container": "#dc0015",
+                        "error-container": "#93000a",
+                        "outline": "#8f918d",
+                        "surface-container-high": "#2a2a29",
+                        "tertiary-fixed": "#ebe0e0",
+                        "on-secondary-fixed-variant": "#93000a",
+                        "primary-container": "#e2e3df",
+                        "on-tertiary-container": "#6a6363",
+                        "tertiary-fixed-dim": "#cec4c4",
+                        "on-tertiary-fixed-variant": "#4c4546"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "tile-gap": "1.5rem",
+                        "stream-width": "640px",
+                        "gutter-inner": "1rem",
+                        "margin-page": "2rem"
+                    },
+                    "fontFamily": {
+                        "metadata-small": ["JetBrains Mono"],
+                        "display-dot": ["Space Grotesk"],
+                        "body-reading": ["Hanken Grotesk"],
+                        "headline-instrument": ["Hanken Grotesk"],
+                        "label-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "metadata-small": ["10px", { "lineHeight": "1.0", "fontWeight": "400" }],
+                        "display-dot": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.05em", "fontWeight": "700" }],
+                        "body-reading": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-instrument": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-mono": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .dot-grid {
+            background-image: radial-gradient(circle, #303030 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+    </style>
+</head>
+<body class="bg-bg-absolute text-on-surface h-screen w-full flex items-center justify-center p-4">
+<!-- Floating Widget Container -->
+<div class="bg-surface-tile rounded-xl border border-grid-dot p-6 w-[340px] shadow-2xl flex flex-col gap-6 backdrop-blur-md relative group">
+<!-- Subtle background texture -->
+<div class="absolute inset-0 dot-grid opacity-20 pointer-events-none"></div>
+<!-- Header -->
+<div class="flex justify-between items-end border-b border-grid-dot pb-4 z-10">
+<div>
+<h2 class="font-headline-instrument text-headline-instrument text-primary uppercase tracking-tight">Progress</h2>
+<p class="font-metadata-small text-metadata-small text-text-ghost mt-1">SYSTEM_ACTIVE // WEEKLY GOAL</p>
+</div>
+<button class="text-text-ghost hover:text-primary transition-colors focus:outline-none">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+<!-- Matrix Grid Area -->
+<div class="flex flex-col gap-4 z-10">
+<div class="flex items-center group/row">
+<div class="w-20 shrink-0 font-label-mono text-label-mono text-text-secondary">STREAK</div>
+<div class="flex-1 flex justify-between px-2 items-center">
+<div class="w-3 h-3 rounded-full bg-primary opacity-50"></div>
+<div class="w-3 h-3 rounded-full bg-primary opacity-50"></div>
+<div class="w-3 h-3 rounded-full bg-primary opacity-50"></div>
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_rgba(255,255,255,0.8)]"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+</div>
+</div>
+<div class="flex items-center group/row">
+<div class="w-20 shrink-0 font-label-mono text-label-mono text-text-secondary">TASKS</div>
+<div class="flex-1 flex justify-between px-2 items-center">
+<div class="w-3 h-3 rounded-full bg-primary opacity-50"></div>
+<div class="w-3 h-3 rounded-full bg-primary opacity-50"></div>
+<div class="w-3 h-3 rounded-full border border-grid-dot"></div>
+<div class="w-3 h-3 rounded-full border-2 border-primary animate-pulse"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+<div class="w-3 h-3 rounded-full border border-surface-variant"></div>
+</div>
+</div>
+</div>
+<!-- Footer Summary -->
+<div class="mt-2 pt-4 border-t border-grid-dot flex justify-between items-center z-10">
+<div class="flex items-center gap-2 text-text-ghost">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-metadata-small text-metadata-small">12 / 28 COMPLETE</span>
+</div>
+<div class="font-metadata-small text-metadata-small text-text-ghost">
+EFFICIENCY: 42%
+</div>
+</div>
+<!-- Hover Action Hint -->
+<button class="absolute inset-0 w-full h-full rounded-xl opacity-0 group-hover:opacity-10 bg-primary transition-opacity duration-200 cursor-pointer z-0"></button>
+</div>
+</body></html>

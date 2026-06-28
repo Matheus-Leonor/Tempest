@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kaizen To-Do - Lists</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#e3e2e2",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-container": "#b5b5b5",
+                        "surface-tint": "#c6c6c7",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#1f1f1f",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#303031",
+                        "on-primary-fixed": "#1a1c1c",
+                        "on-primary": "#2f3131",
+                        "primary": "#ffffff",
+                        "on-tertiary": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#5d5f5f",
+                        "background": "#131313",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "surface-dim": "#131313",
+                        "surface-container-highest": "#353535",
+                        "on-surface-variant": "#c4c7c8",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-background": "#e2e2e2",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-fixed-variant": "#454747",
+                        "surface-variant": "#353535",
+                        "surface": "#131313",
+                        "primary-container": "#e2e2e2",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#656464",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary-container": "#e5e2e1",
+                        "secondary-container": "#464747",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-primary-container": "#636565",
+                        "secondary": "#c7c6c6",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-container-low": "#1b1b1b",
+                        "outline": "#8e9192",
+                        "on-surface": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "margin-edge": "32px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-md": ["Sora"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-lg": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Sora"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["80px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Dot Grid Background */
+        .bg-dot-grid {
+            background-image: radial-gradient(#333333 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        
+        /* Momentum Dot Field Texture */
+        .momentum-dots-low { background-image: radial-gradient(#444748 1px, transparent 1px); background-size: 8px 8px; }
+        .momentum-dots-med { background-image: radial-gradient(#8e9192 1.5px, transparent 1.5px); background-size: 6px 6px; }
+        .momentum-dots-high { background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 4px 4px; }
+        
+        /* Squircle rough approximation */
+        .squircle {
+            border-radius: 20px;
+        }
+
+        /* Custom Scrollbar for masonry container if needed */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353535;
+        }
+    </style>
+</head>
+<body class="bg-background text-primary font-body-md min-h-screen relative overflow-x-hidden selection:bg-surface-variant selection:text-primary">
+<!-- Global Grid Overlay -->
+<div class="fixed inset-0 pointer-events-none bg-dot-grid opacity-30 z-0"></div>
+<div class="relative z-10 flex flex-col min-h-screen">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-background dark:bg-background w-full top-0 sticky border-b border-outline-variant flex items-center justify-between px-margin-edge py-4 z-50">
+<!-- Brand -->
+<div class="flex items-center gap-gutter">
+<h1 class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">KAIZEN TO-DO</h1>
+<!-- Navigation Links (Hidden on small, visible on desktop as requested in design rules) -->
+<nav class="hidden md:flex items-center gap-unit ml-margin-edge">
+<a class="font-label-caps text-label-caps text-on-surface-variant uppercase hover:bg-surface-container-high transition-colors duration-200 px-3 py-2 squircle" href="#">ARCHIVE</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant uppercase hover:bg-surface-container-high transition-colors duration-200 px-3 py-2 squircle" href="#">HISTORY</a>
+</nav>
+</div>
+<!-- Search Field -->
+<div class="hidden md:flex flex-1 max-w-md mx-gutter">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant px-10 py-2 font-code-sm text-primary focus:outline-none focus:border-primary transition-colors placeholder:text-outline-variant" placeholder="Search lists..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-unit">
+<button class="hidden md:flex items-center justify-center font-label-caps text-label-caps uppercase border border-outline-variant hover:border-primary hover:bg-primary hover:text-background transition-colors duration-200 squircle px-4 py-2">
+                    QUICK CAPTURE
+                </button>
+<button class="flex items-center justify-center font-label-caps text-label-caps uppercase border border-primary text-primary hover:bg-primary hover:text-background transition-colors duration-200 squircle px-4 py-2">
+                    NEW LIST
+                </button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full px-margin-edge py-container-padding">
+<!-- Masonry Grid Container -->
+<div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-container-padding space-y-container-padding">
+<!-- Card 1: Study Loop (High Momentum) -->
+<article class="break-inside-avoid bg-surface-container-lowest border border-outline-variant squircle p-5 group hover:border-primary transition-colors duration-300 relative overflow-hidden flex flex-col min-h-[200px]">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-[20px] leading-tight font-semibold text-primary">Study loop</h2>
+<span class="font-code-sm text-on-surface-variant tracking-widest text-[10px]">5 / 7</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md flex-1 z-10">
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Review discrete math ch 4</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Flashcards set A</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Draft thesis outline</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Read required papers</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end relative z-10">
+<span class="font-code-sm text-outline-variant text-[9px] lowercase">updated 10m ago</span>
+</div>
+<!-- Momentum Texture Base -->
+<div class="absolute bottom-0 left-0 w-full h-12 momentum-dots-high opacity-20 group-hover:opacity-40 transition-opacity z-0 pointer-events-none" style="mask-image: linear-gradient(to top, black, transparent);"></div>
+</article>
+<!-- Card 2: Home Reset (Low Momentum) -->
+<article class="break-inside-avoid bg-surface-container-lowest border border-outline-variant squircle p-5 group hover:border-primary transition-colors duration-300 relative overflow-hidden flex flex-col min-h-[150px]">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-[20px] leading-tight font-semibold text-primary">Home reset</h2>
+<span class="font-code-sm text-on-surface-variant tracking-widest text-[10px]">1 / 5</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md flex-1 z-10">
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Clear desk surface</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Run dishwasher</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Sort mail</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end relative z-10">
+<span class="font-code-sm text-outline-variant text-[9px] lowercase">updated 2h ago</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-8 momentum-dots-low opacity-30 z-0 pointer-events-none" style="mask-image: linear-gradient(to top, black, transparent);"></div>
+</article>
+<!-- Card 3: Reading (Med Momentum) -->
+<article class="break-inside-avoid bg-surface-container-lowest border border-outline-variant squircle p-5 group hover:border-primary transition-colors duration-300 relative overflow-hidden flex flex-col min-h-[240px]">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-[20px] leading-tight font-semibold text-primary">Reading queue</h2>
+<span class="font-code-sm text-on-surface-variant tracking-widest text-[10px]">3 / 4</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md flex-1 z-10">
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Neuromancer (Gibson)</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Design of Everyday Things</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Dune Messiah</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Thinking, Fast and Slow</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end relative z-10">
+<span class="font-code-sm text-outline-variant text-[9px] lowercase">updated yesterday</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-10 momentum-dots-med opacity-30 z-0 pointer-events-none" style="mask-image: linear-gradient(to top, black, transparent);"></div>
+</article>
+<!-- Card 4: Project Delta -->
+<article class="break-inside-avoid bg-surface-container-lowest border border-outline-variant squircle p-5 group hover:border-primary transition-colors duration-300 relative overflow-hidden flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-[20px] leading-tight font-semibold text-primary">Proj: Delta</h2>
+<span class="font-code-sm text-on-surface-variant tracking-widest text-[10px]">0 / 3</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md flex-1 z-10">
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Setup staging env</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Write API specs</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Client sync</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end relative z-10">
+<span class="font-code-sm text-outline-variant text-[9px] lowercase">updated 3d ago</span>
+</div>
+</article>
+<!-- Card 5: Groceries -->
+<article class="break-inside-avoid bg-surface-container-lowest border border-outline-variant squircle p-5 group hover:border-primary transition-colors duration-300 relative overflow-hidden flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-[20px] leading-tight font-semibold text-primary">Supply run</h2>
+<span class="font-code-sm text-on-surface-variant tracking-widest text-[10px]">2 / 6</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md flex-1 z-10">
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Coffee beans</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant line-through opacity-50">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box</span>
+<span>Oat milk</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Apples</span>
+</li>
+<li class="flex items-start gap-3 text-primary">
+<span class="material-symbols-outlined text-[16px] mt-0.5">check_box_outline_blank</span>
+<span>Almonds</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end relative z-10">
+<span class="font-code-sm text-outline-variant text-[9px] lowercase">updated 1h ago</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-6 momentum-dots-low opacity-20 z-0 pointer-events-none" style="mask-image: linear-gradient(to top, black, transparent);"></div>
+</article>
+</div>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="bg-background dark:bg-background border-t border-outline-variant w-full bottom-0 py-8 px-margin-edge flex flex-col md:flex-row justify-between items-center z-10 mt-auto">
+<div class="font-label-caps text-label-caps text-primary opacity-80 hover:opacity-100 transition-opacity mb-4 md:mb-0">
+                © 2024 KAIZEN SYSTEM
+            </div>
+<nav class="flex gap-gutter">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary opacity-80 hover:opacity-100 transition-colors uppercase" href="#">MANUAL</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary opacity-80 hover:opacity-100 transition-colors uppercase" href="#">STATUS</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary opacity-80 hover:opacity-100 transition-colors uppercase" href="#">FEEDBACK</a>
+</nav>
+</footer>
+</div>
+</body></html>
